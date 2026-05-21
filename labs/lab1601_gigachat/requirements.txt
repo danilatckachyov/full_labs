@@ -1,0 +1,5 @@
+gigachat==0.1.39.post1
+langchain-gigachat==0.3.12
+python-dotenv==1.0.1
+pytest==8.3.4
+

@@ -1,0 +1,5 @@
+cloud_id    = "ваш_cloud_id"
+folder_id   = "ваш_folder_id"
+network_id  = "ваш_network_id"
+subnet_id   = "ваш_subnet_id"
+db_password = "REPLACE_WITH_DB_PASSWORD"

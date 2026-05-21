@@ -1,0 +1,62 @@
+{
+  "base": "CRM Заказы интернет-магазина",
+  "tables": [
+    {
+      "name": "Клиенты",
+      "fields": [
+        {"name": "Код клиента", "type": "autoNumber"},
+        {"name": "ФИО", "type": "singleLineText", "required": true},
+        {"name": "Email", "type": "email", "required": true, "unique": true},
+        {"name": "Телефон", "type": "phoneNumber"},
+        {"name": "Город", "type": "singleLineText"},
+        {"name": "Дата регистрации", "type": "date", "format": "DD.MM.YYYY"},
+        {"name": "Статус", "type": "singleSelect", "options": ["Активный", "Неактивный", "VIP"]},
+        {"name": "Заказы", "type": "linkToAnotherRecord", "linkedTable": "Заказы"},
+        {"name": "Сумма покупок", "type": "rollup", "linkedField": "Заказы", "rollupField": "Сумма заказа", "formula": "SUM(values)"}
+      ]
+    },
+    {
+      "name": "Товары",
+      "fields": [
+        {"name": "Артикул", "type": "autoNumber"},
+        {"name": "Наименование", "type": "singleLineText", "required": true},
+        {"name": "Категория", "type": "singleSelect", "options": ["Электроника", "Книги", "Одежда", "Другое"]},
+        {"name": "Цена", "type": "currency", "currency": "RUB", "validation": "> 0"},
+        {"name": "Количество на складе", "type": "integer", "validation": ">= 0"},
+        {"name": "Описание", "type": "longText"}
+      ]
+    },
+    {
+      "name": "Заказы",
+      "fields": [
+        {"name": "Номер заказа", "type": "autoNumber"},
+        {"name": "Клиент", "type": "linkToAnotherRecord", "linkedTable": "Клиенты", "required": true},
+        {"name": "Дата заказа", "type": "date", "default": "today"},
+        {"name": "Статус", "type": "singleSelect", "options": ["Новый", "В обработке", "Отправлен", "Доставлен", "Отменён"], "default": "Новый"},
+        {"name": "Способ оплаты", "type": "multipleSelects", "options": ["Карта", "Наличные", "Онлайн"]},
+        {"name": "Позиции заказа", "type": "linkToAnotherRecord", "linkedTable": "Позиции заказа"},
+        {"name": "Количество товаров", "type": "rollup", "linkedField": "Позиции заказа", "rollupField": "Количество", "formula": "SUM(values)"},
+        {"name": "Сумма заказа", "type": "rollup", "linkedField": "Позиции заказа", "rollupField": "Сумма позиции", "formula": "SUM(values)"},
+        {"name": "Дата доставки", "type": "date"}
+      ]
+    },
+    {
+      "name": "Позиции заказа",
+      "fields": [
+        {"name": "ID позиции", "type": "autoNumber"},
+        {"name": "Заказ", "type": "linkToAnotherRecord", "linkedTable": "Заказы", "required": true},
+        {"name": "Товар", "type": "linkToAnotherRecord", "linkedTable": "Товары", "required": true},
+        {"name": "Количество", "type": "integer", "validation": "> 0"},
+        {"name": "Цена на момент заказа", "type": "lookup", "linkedField": "Товар", "lookupField": "Цена"},
+        {"name": "Сумма позиции", "type": "formula", "formula": "{Количество} * {Цена на момент заказа}"}
+      ]
+    }
+  ],
+  "views": [
+    {"table": "Заказы", "name": "Все заказы", "type": "grid", "sort": "Дата заказа DESC"},
+    {"table": "Заказы", "name": "Активные заказы", "type": "grid", "filter": "Статус != Доставлен AND Статус != Отменён", "groupBy": "Статус"},
+    {"table": "Заказы", "name": "Заказы по клиентам", "type": "kanban", "groupBy": "Клиент", "sort": "Сумма заказа DESC"},
+    {"table": "Заказы", "name": "Календарь доставок", "type": "calendar", "dateField": "Дата доставки", "filter": "Статус IN (Отправлен, Доставлен)"}
+  ]
+}
+

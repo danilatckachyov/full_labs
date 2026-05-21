@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comment Board</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/main.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Comment Board</h1>
+
+        <form action="/comment" method="POST">
+            <label>
+                Username
+                <input type="text" name="username" placeholder="Your name" maxlength="80">
+            </label>
+            <label>
+                Comment
+                <textarea name="comment" rows="4" placeholder="Your comment" maxlength="500"></textarea>
+            </label>
+            <button type="submit">Post Comment</button>
+        </form>
+
+        <h2>Comments</h2>
+
+        <% if (error) { %>
+            <div class="error"><%= error %></div>
+        <% } %>
+
+        <% comments.forEach(function(comment) { %>
+            <article class="comment">
+                <div class="username"><%= comment.username %></div>
+                <div class="comment-text"><%= comment.comment %></div>
+                <time class="date"><%= comment.created_at %></time>
+            </article>
+        <% }); %>
+
+        <section id="api-data">
+            <h3>API Data</h3>
+            <button id="load-comments" type="button">Load Comments via API</button>
+            <div id="api-result"></div>
+        </section>
+    </main>
+</body>
+</html>
+

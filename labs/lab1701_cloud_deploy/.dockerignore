@@ -1,0 +1,11 @@
+fullstack-app/frontend/node_modules/
+fullstack-app/frontend/.next/
+fullstack-app/backend/venv/
+fullstack-app/backend/.venv/
+fullstack-app/backend/__pycache__/
+fullstack-app/backend/*.pyc
+fullstack-app/backend/.pytest_cache/
+fullstack-app/backend/*.db
+fullstack-app/backend/*.sqlite3
+fullstack-app/backend/.env
+

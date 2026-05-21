@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.vercel/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db
+.terraform/
+terraform.tfstate*
+tfplan
+key.json
+

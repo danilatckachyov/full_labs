@@ -1,0 +1,17 @@
+{
+  "name": "New order notification",
+  "trigger": {
+    "platform": "Airtable Automations",
+    "event": "When record created",
+    "table": "Заказы"
+  },
+  "action": {
+    "type": "webhook",
+    "method": "POST",
+    "url": "https://hooks.slack.com/services/YOUR/WEBHOOK/URL",
+    "body": {
+      "text": "Новый заказ #{{Номер заказа}} от {{Клиент}} на сумму {{Сумма заказа}} руб."
+    }
+  }
+}
+

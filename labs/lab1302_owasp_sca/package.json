@@ -1,0 +1,20 @@
+{
+  "name": "lab1302-owasp-sca",
+  "version": "1.0.0",
+  "description": "Protected Express app for SCA, DAST and OWASP Top 10 practice",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "audit": "npm audit --audit-level=moderate",
+    "security": "bash scripts/security-check.sh"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "sqlite3": "^5.1.7"
+  }
+}
+

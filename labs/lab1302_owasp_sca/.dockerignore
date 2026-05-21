@@ -1,0 +1,6 @@
+node_modules/
+npm-debug.log
+comments.db
+.env
+zap_report*.html
+
